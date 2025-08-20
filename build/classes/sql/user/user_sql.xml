@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="user">
+
+    <insert id="insertUser" parameterType="com.spring.user.vo.UserVo">
+        INSERT INTO USER_INFO
+        (USER_ID, USER_PW, USER_NAME, USER_PHONE1, USER_PHONE2, USER_PHONE3, USER_ADDR1, USER_ADDR2, USER_COMPANY)
+        VALUES
+        (#{id}, #{pw}, #{name}, #{phone1}, #{phone2}, #{phone3}, #{postNo}, #{address}, #{company})
+    </insert>
+
+    <select id="loginUser" parameterType="com.spring.user.vo.UserVo" resultType="com.spring.user.vo.UserVo">
+        SELECT USER_ID, USER_PW, USER_NAME, USER_PHONE1, USER_PHONE2, USER_PHONE3, USER_ADDR1, USER_ADDR2, USER_COMPANY
+        FROM USER_INFO
+        WHERE USER_ID = #{id} AND USER_PW = #{pw}
+    </select>
+
+    <select id="checkIdDup" parameterType="String" resultType="int">
+        SELECT COUNT(*) FROM USER_INFO WHERE USER_ID = #{id}
+    </select>
+
+</mapper>
